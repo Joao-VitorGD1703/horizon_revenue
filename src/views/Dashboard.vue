@@ -96,7 +96,7 @@
             </div>
           </div>
           <div class="flex-1">
-            <RevenueChart :dataset="paginatedChartData" class="h-[340px] md:h-[420px] min-h-0" />
+            <RevenueChart :dataset="paginatedChartData" class="h-[420px]" />
           </div>
         </div>
 
