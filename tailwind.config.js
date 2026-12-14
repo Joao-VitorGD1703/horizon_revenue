@@ -34,7 +34,7 @@ export default {
                 modal: '0 30px 80px -20px rgba(8,22,41,.5)',
                 focus: '0 0 0 4px rgba(31,58,99,.10)',
             },
-            maxWidth: { content: '1200px' },
+            maxWidth: { content: '1600px', auth: '1120px' },
             typography: ({ theme }) => ({
                 horizon: {
                     css: {

@@ -1,6 +1,6 @@
 <template>
   <div class="flex-1 flex items-stretch justify-center bg-ivory px-0 lg:px-8 lg:py-10">
-    <div class="w-full max-w-content grid lg:grid-cols-[1.1fr_1fr] lg:rounded-hero overflow-hidden lg:border lg:border-line lg:shadow-card">
+    <div class="w-full max-w-auth grid lg:grid-cols-[1.1fr_1fr] lg:rounded-hero overflow-hidden lg:border lg:border-line lg:shadow-card">
 
       <!-- Coluna esquerda: Conteúdo editorial -->
       <div class="hidden lg:flex flex-col justify-between gap-10 bg-gradient-to-br from-navy-950 to-navy-800 text-white p-14">

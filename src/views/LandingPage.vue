@@ -17,10 +17,10 @@
 
         <div class="relative">
           <p class="eyebrow text-gold-500">Revenue Management para hotéis independentes</p>
-          <h1 class="mt-4 mb-5 max-w-[680px] text-[36px] md:text-[50px] leading-[1.1] font-semibold tracking-[-0.02em]">
+          <h1 class="mt-4 mb-5 max-w-[780px] text-[36px] md:text-[50px] lg:text-[56px] leading-[1.1] font-semibold tracking-[-0.02em]">
             Acelere o Crescimento do seu Hotel <span class="text-gold-500">com IA</span>
           </h1>
-          <p class="text-[#C9D2E0] text-[17px] leading-relaxed max-w-xl">
+          <p class="text-[#C9D2E0] text-[17px] leading-relaxed max-w-2xl">
             O Horizon Revenue utiliza inteligência artificial avançada para analisar o mercado em tempo real, garantindo que você nunca deixe dinheiro na mesa nem perca ocupação para a concorrência.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 mt-8">
@@ -33,7 +33,7 @@
           </div>
 
           <!-- Faixa de prova -->
-          <dl class="mt-14 pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-2xl">
+          <dl class="mt-14 pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-3xl">
             <div>
               <dt class="sr-only">RevPAR</dt>
               <dd class="text-[32px] leading-none font-semibold tabular-nums">+15%</dd>
