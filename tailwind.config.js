@@ -23,12 +23,6 @@ export default {
                     band: 'rgba(31, 58, 99, 0.08)',
                     grid: '#EFEAE0',
                 },
-                // Aliases temporários (removidos na etapa de limpeza)
-                lightBg: '#FAF8F4',
-                lightCard: '#FFFFFF',
-                primaryRed: '#0B1F3A',
-                competitorA: '#7C8DA6',
-                competitorB: '#5E7A8C',
             },
             fontFamily: {
                 sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],

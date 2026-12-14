@@ -1,99 +1,105 @@
 <template>
-  <div class="flex-1 p-6 flex flex-col items-center w-full min-h-[80vh] bg-gray-50">
-    <div class="w-full max-w-2xl bg-white p-8 border border-gray-200 shadow-sm mt-8">
-      <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b border-gray-100 pb-4">Configurações da Conta</h2>
+  <div class="flex-1 w-full px-5 md:px-8 py-8 md:py-10">
+    <div class="max-w-2xl mx-auto">
+      <p class="eyebrow">Conta</p>
+      <h1 class="mt-2 mb-6 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em] text-ink">Configurações da Conta</h1>
 
-      <!-- Div de Status -->
-      <div v-if="successMessage" class="mb-6 bg-green-50 border-l-4 border-green-500 p-4 text-green-700 text-sm shadow-sm transition-all flex items-center">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-        {{ successMessage }}
-      </div>
-      <div v-if="errorMessage" class="mb-6 bg-red-50 border-l-4 border-red-500 p-4 text-red-700 text-sm shadow-sm transition-all flex items-center">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-        {{ errorMessage }}
-      </div>
-
-      <div v-if="isLoading" class="flex justify-center py-10 opacity-70">
-        <span class="text-gray-500 font-medium animate-pulse">Carregando dados...</span>
-      </div>
-
-      <form v-else @submit.prevent="updateProfile" class="space-y-6">
-        <div>
-          <label class="block mb-1 text-sm text-gray-600 font-semibold" for="userName">Seu Mome</label>
-          <input 
-            id="userName"
-            v-model="form.name" 
-            type="text" 
-            class="w-full bg-gray-50 border border-gray-300 rounded-none px-4 py-3 text-gray-800 focus:outline-none focus:border-primaryRed focus:ring-1 focus:ring-primaryRed transition-all shadow-sm"
-            required
-          >
+      <div class="card p-6 md:p-8">
+        <!-- Div de Status -->
+        <div v-if="successMessage" role="status" class="mb-6 bg-status-fair-bg text-status-fair rounded-btn px-4 py-3 text-sm flex items-center gap-2">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          {{ successMessage }}
         </div>
-        
-        <div>
-          <label class="block mb-1 text-sm text-gray-600 font-semibold" for="hotelName">Nome do Hotel ou Propriedade</label>
-          <input 
-            id="hotelName"
-            v-model="form.hotel_name" 
-            type="text" 
-            class="w-full bg-gray-50 border border-gray-300 rounded-none px-4 py-3 text-gray-800 focus:outline-none focus:border-primaryRed focus:ring-1 focus:ring-primaryRed transition-all shadow-sm"
-            required
-          >
+        <div v-if="errorMessage" role="alert" class="mb-6 bg-status-high-bg text-status-high rounded-btn px-4 py-3 text-sm flex items-center gap-2">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          {{ errorMessage }}
         </div>
 
-        <div class="pt-4 border-t border-gray-100 flex justify-end">
-          <button 
-            type="button" 
-            @click="router.push('/dashboard')" 
-            class="mr-4 px-6 py-2 border border-gray-300 text-gray-600 hover:bg-gray-100 transition-colors font-medium rounded-none disabled:opacity-50"
-            :disabled="isSaving"
-          >
-            Cancelar
-          </button>
+        <div v-if="isLoading" class="space-y-3 py-4" role="status">
+          <div class="bg-sand animate-pulse rounded-btn h-11"></div>
+          <div class="bg-sand animate-pulse rounded-btn h-11"></div>
+          <span class="text-sm text-ink-2">Carregando dados...</span>
+        </div>
+
+        <form v-else @submit.prevent="updateProfile" class="space-y-5">
+          <h2 class="text-xl font-semibold text-ink">Perfil</h2>
+          <div>
+            <label class="field-label" for="userName">Seu Mome</label>
+            <input 
+              id="userName"
+              v-model="form.name" 
+              type="text" 
+              class="input"
+              required
+            >
+          </div>
           
-          <button 
-            type="submit" 
-            class="bg-primaryRed hover:bg-red-700 disabled:opacity-75 disabled:cursor-not-allowed px-8 py-2 rounded-none font-medium transition-colors text-white shadow-sm flex items-center"
-            :disabled="isSaving"
-          >
-            <svg v-if="isSaving" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+          <div>
+            <label class="field-label" for="hotelName">Nome do Hotel ou Propriedade</label>
+            <input 
+              id="hotelName"
+              v-model="form.hotel_name" 
+              type="text" 
+              class="input"
+              required
+            >
+          </div>
+
+          <div class="pt-5 border-t border-line flex flex-col-reverse sm:flex-row justify-end gap-2">
+            <button 
+              type="button" 
+              @click="router.push('/dashboard')" 
+              class="btn-ghost"
+              :disabled="isSaving"
+            >
+              Cancelar
+            </button>
+            
+            <button 
+              type="submit" 
+              class="btn-primary"
+              :disabled="isSaving"
+            >
+              <svg v-if="isSaving" class="animate-spin -ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            {{ isSaving ? 'Salvando...' : 'Salvar Alterações' }}
-          </button>
-        </div>
-      </form>
+              {{ isSaving ? 'Salvando...' : 'Salvar Alterações' }}
+            </button>
+          </div>
+        </form>
+      </div>
 
       <!-- Div de Assinatura -->
-      <div v-if="!isLoading" class="mt-10 pt-8 border-t border-gray-200">
-        <h3 class="text-xl font-bold text-gray-800 mb-4">Assinatura</h3>
-        <div class="bg-gray-50 p-6 border border-gray-200 flex flex-col sm:flex-row justify-between items-start sm:items-center">
+      <div v-if="!isLoading" class="card p-6 md:p-8 mt-4">
+        <h2 class="text-xl font-semibold text-ink mb-4">Assinatura</h2>
+        <div class="bg-sand rounded-btn p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <p class="text-sm text-gray-600 font-semibold mb-1">Plano Atual</p>
-            <p class="text-lg flex items-center gap-2 font-bold" :class="isEffectivelyPremium ? 'text-primaryRed' : 'text-gray-800'">
+            <p class="text-xs uppercase tracking-[0.1em] text-ink-2 font-semibold mb-1">Plano Atual</p>
+            <p class="text-lg flex items-center gap-2 font-semibold" :class="isEffectivelyPremium ? 'text-gold-700' : 'text-ink'">
               {{ isEffectivelyPremium ? 'Premium ✦' : 'Trial' }}
             </p>
             <!-- Grace period notice (cancelled but active) -->
-            <p v-if="cancelAtPeriodEnd && subscriptionEndsAt && isEffectivelyPremium" class="mt-1 text-sm text-amber-600 font-medium">
-              ⏳ Cancelamento agendado — acesso Premium até {{ formattedEndDate }}
+            <p v-if="cancelAtPeriodEnd && subscriptionEndsAt && isEffectivelyPremium" class="mt-1 text-sm text-status-low font-medium">
+              ⏳ Cancelamento agendado — acesso Premium até <span class="tabular-nums">{{ formattedEndDate }}</span>
             </p>
             <!-- Active period notice (premium and not cancelled) -->
-            <p v-else-if="!cancelAtPeriodEnd && subscriptionEndsAt && isEffectivelyPremium" class="mt-1 text-sm text-green-600 font-medium">
-              ✨ Acesso válido até {{ formattedEndDate }}
+            <p v-else-if="!cancelAtPeriodEnd && subscriptionEndsAt && isEffectivelyPremium" class="mt-1 text-sm text-status-fair font-medium">
+              ✨ Acesso válido até <span class="tabular-nums">{{ formattedEndDate }}</span>
             </p>
           </div>
           <!-- Only show cancel button if premium AND not already scheduled for cancellation -->
-          <div class="mt-4 sm:mt-0" v-if="isEffectivelyPremium && !cancelAtPeriodEnd">
+          <div v-if="isEffectivelyPremium && !cancelAtPeriodEnd">
             <button 
               type="button" 
               @click="cancelSubscription" 
-              class="px-4 py-2 bg-white border border-red-500 text-red-600 hover:bg-red-50 rounded-none transition-colors font-medium text-sm flex items-center disabled:opacity-50"
+              class="btn border border-status-high/40 bg-white text-status-high hover:bg-status-high-bg"
               :disabled="isCancelling"
             >
-              <svg v-if="isCancelling" class="animate-spin -ml-1 mr-2 h-4 w-4 text-red-600" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
+              <svg v-if="isCancelling" class="animate-spin -ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
               {{ isCancelling ? 'Cancelando...' : 'Cancelar Assinatura' }}
             </button>
           </div>

@@ -7,6 +7,13 @@
     @apply bg-ivory text-ink font-sans antialiased;
   }
 
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: inherit;
+  }
+
   ::selection {
     background: #F3EADA;
     color: #0B1F3A;
