@@ -1,185 +1,240 @@
 <template>
-  <div class="flex-1 flex flex-col bg-gray-50 text-gray-900">
+  <div class="flex-1 flex flex-col bg-ivory text-ink">
     <!-- Hero Section -->
-    <section class="flex flex-col items-center justify-center py-20 px-6 border-b border-gray-200 bg-white">
-      <div class="text-center max-w-3xl">
-        <h1 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-gray-900 leading-tight">
-          Acelere o Crescimento do seu Hotel com IA
-        </h1>
-        <p class="text-xl text-gray-600 mb-10 leading-relaxed">
-          O Horizon Revenue utiliza inteligência artificial avançada para analisar o mercado em tempo real, garantindo que você nunca deixe dinheiro na mesa nem perca ocupação para a concorrência.
-        </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <router-link to="/login?tab=register" class="bg-primaryRed hover:bg-red-700 px-8 py-4 rounded-none font-semibold transition-colors text-white shadow-md text-lg">
-            Criar Conta Grátis
-          </router-link>
-          <router-link to="/login" class="bg-white border-2 border-gray-300 hover:bg-gray-50 text-gray-700 px-8 py-4 rounded-none font-semibold transition-colors text-lg">
-            Já sou cliente (Acessar)
-          </router-link>
+    <section class="px-4 sm:px-5 md:px-8 pt-6 md:pt-8 pb-16 md:pb-24">
+      <div
+        class="relative overflow-hidden max-w-content mx-auto rounded-hero text-white px-6 py-12 sm:px-10 md:px-16 md:py-20 bg-gradient-to-b from-navy-950 to-navy-900"
+      >
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(1200px 500px at 80% -10%, rgba(200,161,90,.22), transparent 60%)" aria-hidden="true"></div>
+
+        <!-- Ilustração: sol no horizonte -->
+        <svg class="absolute -right-10 -bottom-5 hidden md:block pointer-events-none" width="520" height="220" viewBox="0 0 520 220" fill="none" aria-hidden="true">
+          <circle cx="300" cy="220" r="150" stroke="rgba(200,161,90,.5)" stroke-width="1" />
+          <circle cx="300" cy="220" r="110" stroke="rgba(200,161,90,.3)" stroke-width="1" />
+          <circle cx="300" cy="220" r="70" fill="rgba(200,161,90,.18)" />
+          <path d="M0 219h520" stroke="rgba(255,255,255,.25)" />
+        </svg>
+
+        <div class="relative">
+          <p class="eyebrow text-gold-500">Revenue Management para hotéis independentes</p>
+          <h1 class="mt-4 mb-5 max-w-[680px] text-[36px] md:text-[50px] leading-[1.1] font-semibold tracking-[-0.02em]">
+            Acelere o Crescimento do seu Hotel <span class="text-gold-500">com IA</span>
+          </h1>
+          <p class="text-[#C9D2E0] text-[17px] leading-relaxed max-w-xl">
+            O Horizon Revenue utiliza inteligência artificial avançada para analisar o mercado em tempo real, garantindo que você nunca deixe dinheiro na mesa nem perca ocupação para a concorrência.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 mt-8">
+            <router-link to="/login?tab=register" class="btn-gold">
+              Criar Conta Grátis <span aria-hidden="true">→</span>
+            </router-link>
+            <router-link to="/login" class="btn-ghost-dark">
+              Já sou cliente (Acessar)
+            </router-link>
+          </div>
+
+          <!-- Faixa de prova -->
+          <dl class="mt-14 pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-2xl">
+            <div>
+              <dt class="sr-only">RevPAR</dt>
+              <dd class="text-[32px] leading-none font-semibold tabular-nums">+15%</dd>
+              <dd class="mt-1.5 text-[13px] text-[#9FB0C8]">RevPAR potencial</dd>
+            </div>
+            <div>
+              <dt class="sr-only">Tempo de análise</dt>
+              <dd class="text-[32px] leading-none font-semibold tabular-nums">−80%</dd>
+              <dd class="mt-1.5 text-[13px] text-[#9FB0C8]">tempo de análise</dd>
+            </div>
+            <div>
+              <dt class="sr-only">Preço</dt>
+              <dd class="text-[32px] leading-none font-semibold tabular-nums">R$ 49,90</dd>
+              <dd class="mt-1.5 text-[13px] text-[#9FB0C8]">plano único / mês</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
 
     <!-- Como Ajudamos (Value Proposition) -->
-    <section id="como-funciona" class="py-20 px-6 bg-gray-50 border-b border-gray-200">
-      <div class="max-w-6xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">Como o Horizon Transforma sua Operação</h2>
-          <p class="text-lg text-gray-600">Simplificamos a complexidade do Revenue Management em 3 passos práticos.</p>
+    <section id="como-funciona" class="py-16 md:py-24 px-5 md:px-8 bg-white border-y border-line">
+      <div class="max-w-content mx-auto">
+        <div class="max-w-2xl mb-12">
+          <p class="eyebrow">Como funciona</p>
+          <h2 class="mt-3 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">Como o Horizon Transforma sua Operação</h2>
+          <p class="mt-3 text-[15px] text-ink-2 leading-relaxed">Simplificamos a complexidade do Revenue Management em 3 passos práticos.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
-          <div class="bg-white p-8 border border-gray-200 shadow-sm rounded-none">
-            <div class="bg-red-50 w-14 h-14 flex items-center justify-center rounded-none mb-6">
-              <UploadCloudIcon class="w-7 h-7 text-primaryRed" />
+        <ol class="grid md:grid-cols-3 gap-4">
+          <li class="card p-6">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-gold-700 font-semibold tabular-nums text-sm">01</span>
+              <UploadCloudIcon class="w-5 h-5 text-navy-700" aria-hidden="true" />
             </div>
-            <h3 class="text-xl font-bold mb-3 text-gray-900">1. Centralize seus Dados</h3>
-            <p class="text-gray-600 leading-relaxed">
+            <h3 class="text-xl font-semibold mb-2">Centralize seus Dados</h3>
+            <p class="text-ink-2 text-[15px] leading-relaxed">
               Importe suas planilhas de preços atuais e as tarifas mapeadas dos seus concorrentes diretos com um simples arrastar e soltar.
             </p>
-          </div>
+          </li>
 
-          <div class="bg-white p-8 border border-gray-200 shadow-sm rounded-none">
-            <div class="bg-red-50 w-14 h-14 flex items-center justify-center rounded-none mb-6">
-              <LineChartIcon class="w-7 h-7 text-primaryRed" />
+          <li class="card p-6">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-gold-700 font-semibold tabular-nums text-sm">02</span>
+              <LineChartIcon class="w-5 h-5 text-navy-700" aria-hidden="true" />
             </div>
-            <h3 class="text-xl font-bold mb-3 text-gray-900">2. Visualize o Cenário</h3>
-            <p class="text-gray-600 leading-relaxed">
+            <h3 class="text-xl font-semibold mb-2">Visualize o Cenário</h3>
+            <p class="text-ink-2 text-[15px] leading-relaxed">
               Descubra imediatamente os dias onde o seu hotel está precificado muito acima (perdendo ocupação) ou muito abaixo (perdendo receita) do mercado.
             </p>
-          </div>
+          </li>
 
-          <div class="bg-white p-8 border border-gray-200 shadow-sm rounded-none">
-            <div class="bg-red-50 w-14 h-14 flex items-center justify-center rounded-none mb-6">
-              <SparklesIcon class="w-7 h-7 text-primaryRed" />
+          <li class="card p-6">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-gold-700 font-semibold tabular-nums text-sm">03</span>
+              <SparklesIcon class="w-5 h-5 text-navy-700" aria-hidden="true" />
             </div>
-            <h3 class="text-xl font-bold mb-3 text-gray-900">3. Decida com IA</h3>
-            <p class="text-gray-600 leading-relaxed">
+            <h3 class="text-xl font-semibold mb-2">Decida com IA</h3>
+            <p class="text-ink-2 text-[15px] leading-relaxed">
               Receba recomendações exatas de ajustes de tarifa do nosso assistente de IA, treinado especificamente para maximizar seu RevPAR.
             </p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- O que fazer após criar a conta -->
-    <section class="py-20 px-6 bg-white border-b border-gray-200">
-      <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
-        <div class="md:w-1/2">
-          <h2 class="text-3xl font-bold text-gray-900 mb-6">O que você fará após criar a conta?</h2>
-          <p class="text-lg text-gray-600 mb-6 leading-relaxed">
-            Assim que acessar a plataforma, você poderá utilizar imediatamente a <strong>Geração de Gráfico de Posicionamento</strong> para analisar seu hotel.
+    <section class="py-16 md:py-24 px-5 md:px-8 bg-ivory">
+      <div class="max-w-content mx-auto grid md:grid-cols-2 items-center gap-12">
+        <div>
+          <p class="eyebrow">Gráfico de posicionamento</p>
+          <h2 class="mt-3 mb-5 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">O que você fará após criar a conta?</h2>
+          <p class="text-[15px] text-ink-2 mb-6 leading-relaxed">
+            Assim que acessar a plataforma, você poderá utilizar imediatamente a <strong class="font-semibold text-ink">Geração de Gráfico de Posicionamento</strong> para analisar seu hotel.
           </p>
           <ul class="space-y-4">
-            <li class="flex items-start">
-              <TrendingUpIcon class="w-6 h-6 text-primaryRed mt-1 mr-3 flex-shrink-0" />
+            <li class="flex items-start gap-3">
+              <TrendingUpIcon class="w-5 h-5 text-gold-700 mt-0.5 shrink-0" aria-hidden="true" />
               <div>
-                <strong class="block text-gray-900">Visão Visual do Mercado</strong>
-                <span class="text-gray-600 block">Descubra de forma clara e intuitiva como suas tarifas se comparam visualmente às dos seus concorrentes.</span>
+                <strong class="block font-semibold">Visão Visual do Mercado</strong>
+                <span class="text-ink-2 text-sm block">Descubra de forma clara e intuitiva como suas tarifas se comparam visualmente às dos seus concorrentes.</span>
               </div>
             </li>
-            <li class="flex items-start">
-              <LineChartIcon class="w-6 h-6 text-primaryRed mt-1 mr-3 flex-shrink-0" />
+            <li class="flex items-start gap-3">
+              <LineChartIcon class="w-5 h-5 text-gold-700 mt-0.5 shrink-0" aria-hidden="true" />
               <div>
-                <strong class="block text-gray-900">Análise de Posicionamento</strong>
-                <span class="text-gray-600 block">Identifique rapidamente seu posicionamento de mercado e ajuste sua estratégia com base em dados visuais reais.</span>
+                <strong class="block font-semibold">Análise de Posicionamento</strong>
+                <span class="text-ink-2 text-sm block">Identifique rapidamente seu posicionamento de mercado e ajuste sua estratégia com base em dados visuais reais.</span>
               </div>
             </li>
           </ul>
         </div>
-        <div class="md:w-1/2 bg-gray-50 p-8 border border-gray-200 shadow-sm rounded-none gap-4">
-           <div class="h-64 w-full flex flex-col items-center justify-center border-2 border-dashed border-gray-300 bg-white">
-             <LineChartIcon class="w-16 h-16 mb-4 opacity-50 text-primaryRed" />
-             <span class="font-semibold text-gray-600 text-lg">Gráfico de Posicionamento</span>
-             <span class="text-sm text-gray-500 mt-2">Visualize seu Hotel vs. Mercado</span>
-           </div>
+
+        <!-- Mockup do gráfico -->
+        <div class="card p-6" aria-hidden="true">
+          <div class="flex items-center justify-between mb-4 gap-4">
+            <span class="text-base font-semibold">Meu hotel vs. mercado</span>
+            <span class="flex gap-3 text-xs text-ink-2">
+              <span class="flex items-center gap-1.5"><i class="inline-block w-3.5 h-1 rounded bg-gold-500"></i>Meu hotel</span>
+              <span class="flex items-center gap-1.5"><i class="inline-block w-3.5 h-0.5 rounded bg-[#7C8DA6]"></i>Mercado</span>
+            </span>
+          </div>
+          <svg viewBox="0 0 400 180" class="w-full h-auto">
+            <g stroke="#EFEAE0"><path d="M0 30H400M0 80H400M0 130H400" /></g>
+            <path d="M0 70 L50 64 L100 50 L150 36 L200 32 L250 56 L300 70 L350 54 L400 50 L400 110 L350 118 L300 132 L250 120 L200 92 L150 96 L100 110 L50 120 L0 122 Z" fill="#1F3A63" opacity=".08" />
+            <path d="M0 80 L50 76 L100 62 L150 50 L200 46 L250 72 L300 90 L350 74 L400 70" fill="none" stroke="#7C8DA6" stroke-width="1.5" stroke-dasharray="4 4" />
+            <path d="M0 110 L50 104 L100 92 L150 76 L200 72 L250 96 L300 114 L350 100 L400 94" fill="none" stroke="#5E7A8C" stroke-width="1.5" stroke-dasharray="4 4" />
+            <path d="M0 124 L50 124 L100 118 L150 98 L200 98 L250 118 L300 144 L350 120 L400 112" fill="none" stroke="#C8A15A" stroke-width="3" stroke-linejoin="round" />
+          </svg>
         </div>
       </div>
     </section>
 
     <!-- Agente de IA Section -->
-    <section class="py-20 px-6 bg-gray-50 border-b border-gray-200">
-      <div class="max-w-6xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12">
-        <div class="md:w-1/2">
-          <h2 class="text-3xl font-bold text-gray-900 mb-6">Seu Próprio Agente IA de Precificação</h2>
-          <p class="text-lg text-gray-600 mb-6 leading-relaxed">
-            Elimine as dúvidas e os achismos. Nosso <strong>Agente de Inteligência Artificial</strong> entende o seu gráfico de posicionamento e fornece estratégias de receita impecáveis.
+    <section class="py-16 md:py-24 px-5 md:px-8 bg-white border-y border-line">
+      <div class="max-w-content mx-auto grid md:grid-cols-2 items-center gap-12">
+        <!-- Mockup do card da IA -->
+        <div class="order-2 md:order-1 rounded-card p-6 bg-gradient-to-b from-navy-900 to-navy-800 text-white shadow-card" aria-hidden="true">
+          <span class="pill-ai-dark">✦ Agente Horizon Revenue</span>
+          <p class="mt-4 text-xl font-semibold leading-snug">Suba a diária do dia 15</p>
+          <p class="mt-2 text-sm text-[#C9D2E0] leading-relaxed">
+            “Sugiro aumentar a tarifa do dia 15 em 12% devido à alta demanda do mercado local e ao seu histórico.”
+          </p>
+          <div class="mt-5 p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-baseline justify-between">
+            <span class="text-xs text-[#9FB0C8]">Dia 15 · ajuste sugerido</span>
+            <span class="text-[22px] font-medium tabular-nums text-gold-500">+12%</span>
+          </div>
+        </div>
+
+        <div class="order-1 md:order-2">
+          <p class="eyebrow">Agente de IA</p>
+          <h2 class="mt-3 mb-5 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">Seu Próprio Agente IA de Precificação</h2>
+          <p class="text-[15px] text-ink-2 mb-6 leading-relaxed">
+            Elimine as dúvidas e os achismos. Nosso <strong class="font-semibold text-ink">Agente de Inteligência Artificial</strong> entende o seu gráfico de posicionamento e fornece estratégias de receita impecáveis.
           </p>
           <ul class="space-y-4">
-            <li class="flex items-start">
-              <SparklesIcon class="w-6 h-6 text-primaryRed mt-1 mr-3 flex-shrink-0" />
+            <li class="flex items-start gap-3">
+              <SparklesIcon class="w-5 h-5 text-gold-700 mt-0.5 shrink-0" aria-hidden="true" />
               <div>
-                <strong class="block text-gray-900">Sugestões Diretas de Tarifa</strong>
-                <span class="text-gray-600 block">Receba recomendações exatas de qual deveria ser o seu preço para maximizar o lucro todos os dias.</span>
+                <strong class="block font-semibold">Sugestões Diretas de Tarifa</strong>
+                <span class="text-ink-2 text-sm block">Receba recomendações exatas de qual deveria ser o seu preço para maximizar o lucro todos os dias.</span>
               </div>
             </li>
-            <li class="flex items-start">
-              <CheckCircleIcon class="w-6 h-6 text-primaryRed mt-1 mr-3 flex-shrink-0" />
+            <li class="flex items-start gap-3">
+              <CheckCircleIcon class="w-5 h-5 text-gold-700 mt-0.5 shrink-0" aria-hidden="true" />
               <div>
-                <strong class="block text-gray-900">Decisões Rápidas e Seguras</strong>
-                <span class="text-gray-600 block">Chegue ao melhor posicionamento de mercado de forma automática, economizando horas cruciais de análise tarifária.</span>
+                <strong class="block font-semibold">Decisões Rápidas e Seguras</strong>
+                <span class="text-ink-2 text-sm block">Chegue ao melhor posicionamento de mercado de forma automática, economizando horas cruciais de análise tarifária.</span>
               </div>
             </li>
           </ul>
-        </div>
-        <div class="md:w-1/2 bg-white p-8 border border-gray-200 shadow-sm rounded-none">
-           <div class="h-64 w-full flex flex-col items-center justify-center border-2 border-primaryRed bg-red-50 relative overflow-hidden">
-             <div class="absolute top-0 right-0 bg-primaryRed text-white text-xs font-bold px-3 py-1">IA Ativada</div>
-             <SparklesIcon class="w-16 h-16 mb-4 text-primaryRed" />
-             <span class="font-bold text-gray-900 text-xl text-center">Agente Horizon Revenue</span>
-             <span class="text-sm text-gray-700 mt-2 text-center px-4 italic leading-relaxed">
-               "Sugiro aumentar a tarifa do dia 15 em 12% devido à alta demanda do mercado local e ao seu histórico."
-             </span>
-           </div>
         </div>
       </div>
     </section>
 
     <!-- ROI Section -->
-    <section class="py-20 px-6 bg-white">
-      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <h2 class="text-3xl font-bold text-gray-900 mb-6">O Retorno do seu Investimento (ROI)</h2>
-          <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+    <section class="py-16 md:py-24 px-5 md:px-8 bg-ivory">
+      <div class="max-w-content mx-auto">
+        <div class="max-w-2xl mb-12">
+          <p class="eyebrow">Resultados</p>
+          <h2 class="mt-3 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">O Retorno do seu Investimento (ROI)</h2>
+          <p class="mt-3 text-[15px] text-ink-2 leading-relaxed">
             Hotéis que adotaram a precificação dinâmica guiada por IA registraram resultados expressivos já nos primeiros 30 dias de uso.
           </p>
-          
-          <ul class="space-y-4">
-            <li class="flex items-start">
-              <CheckCircleIcon class="w-6 h-6 text-primaryRed mt-1 mr-3 flex-shrink-0" />
-              <div>
-                <strong class="block text-gray-900">Aumento de até 15% no RevPAR</strong>
-                <span class="text-gray-600 block">Ajustando as diárias precisamente antes do pico de demanda.</span>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <CheckCircleIcon class="w-6 h-6 text-primaryRed mt-1 mr-3 flex-shrink-0" />
-              <div>
-                <strong class="block text-gray-900">Redução de 80% do tempo de análise</strong>
-                <span class="text-gray-600 block">O que levava horas em planilhas agora é processado em segundos pela IA.</span>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <CheckCircleIcon class="w-6 h-6 text-primaryRed mt-1 mr-3 flex-shrink-0" />
-              <div>
-                <strong class="block text-gray-900">Recuperação de Ocupação</strong>
-                <span class="text-gray-600 block">Identificação imediata de tarifas fora da realidade do mercado nos períodos de baixa.</span>
-              </div>
-            </li>
-          </ul>
         </div>
 
-        <div class="bg-white p-10 border-2 border-primaryRed shadow-md rounded-none flex flex-col items-center justify-center text-center">
-          <div class="bg-red-50 text-primaryRed text-sm font-bold px-4 py-1 uppercase tracking-wide mb-6">Plano Único Profissional</div>
-          <div class="mb-4">
-            <span class="text-5xl font-extrabold text-gray-900">R$ 49,90</span>
-            <span class="text-gray-500"> / mês</span>
+        <div class="grid lg:grid-cols-[1.4fr_1fr] gap-12 items-center">
+          <dl class="grid sm:grid-cols-3 gap-4">
+            <div class="card p-6">
+              <dt class="sr-only">RevPAR</dt>
+              <dd class="text-[36px] leading-none font-semibold tabular-nums text-navy-900">+15%</dd>
+              <dd class="mt-3 font-semibold text-sm">Aumento de até 15% no RevPAR</dd>
+              <dd class="mt-1 text-sm text-ink-2">Ajustando as diárias precisamente antes do pico de demanda.</dd>
+            </div>
+            <div class="card p-6">
+              <dt class="sr-only">Tempo de análise</dt>
+              <dd class="text-[36px] leading-none font-semibold tabular-nums text-navy-900">−80%</dd>
+              <dd class="mt-3 font-semibold text-sm">Redução de 80% do tempo de análise</dd>
+              <dd class="mt-1 text-sm text-ink-2">O que levava horas em planilhas agora é processado em segundos pela IA.</dd>
+            </div>
+            <div class="card p-6">
+              <dt class="sr-only">Ocupação</dt>
+              <dd class="text-[36px] leading-none font-semibold text-navy-900"><CheckCircleIcon class="w-9 h-9 text-gold-700" aria-hidden="true" /></dd>
+              <dd class="mt-3 font-semibold text-sm">Recuperação de Ocupação</dd>
+              <dd class="mt-1 text-sm text-ink-2">Identificação imediata de tarifas fora da realidade do mercado nos períodos de baixa.</dd>
+            </div>
+          </dl>
+
+          <!-- Plano -->
+          <div class="bg-white rounded-card border-2 border-gold-500 shadow-card p-8 md:p-10 flex flex-col items-center text-center">
+            <span class="pill-ai mb-6">Plano Único Profissional</span>
+            <div class="mb-4">
+              <span class="text-[40px] font-semibold tabular-nums tracking-[-0.02em]">R$ 49,90</span>
+              <span class="text-ink-2"> / mês</span>
+            </div>
+            <p class="text-ink-2 text-[15px] leading-relaxed mb-8">Acesso total à plataforma, análise inteligente de dados via IA e Monitoramento de Concorrentes ilimitado.</p>
+            <router-link to="/login?tab=register" class="btn-primary w-full h-12">
+              <CreditCardIcon class="w-4 h-4" aria-hidden="true" />
+              <span>Criar Conta e Assinar</span>
+            </router-link>
           </div>
-          <p class="text-gray-600 mb-8">Acesso total à plataforma, análise inteligente de dados via IA e Monitoramento de Concorrentes ilimitado.</p>
-          <router-link to="/login?tab=register" class="bg-primaryRed hover:bg-red-700 px-8 py-4 rounded-none font-semibold transition-colors text-white shadow-md text-lg w-full flex items-center justify-center space-x-2">
-            <CreditCardIcon class="w-5 h-5" />
-            <span>Criar Conta e Assinar</span>
-          </router-link>
         </div>
       </div>
     </section>
