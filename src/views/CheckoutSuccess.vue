@@ -28,6 +28,20 @@
           <p class="text-sm text-ink-3">Redirecionando para o Dashboard em instantes...</p>
         </div>
 
+        <!-- Estado: Pagamento recebido, confirmação do Stripe ainda a caminho -->
+        <div v-else-if="pending" class="flex flex-col items-center gap-4" role="status">
+          <div class="w-20 h-20 bg-gold-100 rounded-full grid place-items-center mb-2">
+            <svg class="w-10 h-10 text-gold-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h1 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">Pagamento recebido</h1>
+          <p class="text-ink-2 max-w-md">A confirmação do Premium ainda está chegando. Isso costuma levar menos de um minuto; o acesso é liberado automaticamente.</p>
+          <button @click="router.push('/dashboard')" class="btn-primary mt-4">
+            Ir para o Dashboard
+          </button>
+        </div>
+
         <!-- Estado: Erro -->
         <div v-else class="flex flex-col items-center gap-4" role="alert">
           <div class="w-20 h-20 bg-status-high-bg rounded-full grid place-items-center mb-2">
@@ -116,11 +130,19 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '@/lib/supabaseClient'
+import { hasActiveSubscription } from '@/lib/subscriptionUtils'
 
 const router = useRouter()
 const isLoading = ref(true)
 const success = ref(false)
+const pending = ref(false)
 const errorMessage = ref('')
+
+// O Premium é gravado só pelo server (webhook do Stripe). Aqui apenas
+// esperamos a confirmação chegar, lendo a própria linha (RLS: só leitura).
+const POLL_ATTEMPTS = 8
+const POLL_INTERVAL_MS = 2500
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 onMounted(async () => {
   try {
@@ -130,32 +152,30 @@ onMounted(async () => {
       throw new Error('Usuário não autenticado. Faça login para validar seu pagamento.')
     }
 
-    // Definir subscription_ends_at para exato 1 mês a frente da data atual.
-    const subscriptionEndsAt = new Date()
-    subscriptionEndsAt.setMonth(subscriptionEndsAt.getMonth() + 1)
+    for (let attempt = 0; attempt < POLL_ATTEMPTS; attempt++) {
+      const { data: userData, error } = await supabase
+        .from('users')
+        .select('subscription_status, premium_until, is_active')
+        .eq('id', session.user.id)
+        .single()
 
-    const { error } = await supabase
-      .from('users')
-      .update({
-        subscription_status: 'premium',
-        premium_until: subscriptionEndsAt.toISOString(),
-        cancel_at_period_end: false
-      })
-      .eq('id', session.user.id)
+      if (error) throw error
 
-    if (error) throw error
+      if (hasActiveSubscription(userData)) {
+        success.value = true
+        setTimeout(() => {
+          router.push('/dashboard')
+        }, 4000)
+        return
+      }
 
-    success.value = true
+      if (attempt < POLL_ATTEMPTS - 1) await wait(POLL_INTERVAL_MS)
+    }
 
-    await supabase.auth.refreshSession()
-
-    setTimeout(() => {
-      router.push('/dashboard')
-    }, 4000)
-
+    pending.value = true
   } catch (err) {
     console.error(err)
-    errorMessage.value = err.message || 'Ocorreu um erro ao atualizar seu status. Entre em contato com o suporte.'
+    errorMessage.value = err.message || 'Ocorreu um erro ao confirmar sua assinatura. Entre em contato com o suporte.'
   } finally {
     isLoading.value = false
   }

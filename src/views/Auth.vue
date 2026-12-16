@@ -241,33 +241,22 @@ const handleRegister = async () => {
       return
     }
 
-    // 1. Cria usuário na Autenticação Nativa do Supabase
-    const { data: authData, error: authError } = await supabase.auth.signUp({
+    // Cria o usuário no Auth do Supabase. A linha em public.users é criada
+    // no banco (trigger on_auth_user_created) com name e hotel_name abaixo;
+    // o navegador não grava mais nessa tabela.
+    const { error: authError } = await supabase.auth.signUp({
       email: formRegister.value.email,
       password: formRegister.value.password,
+      options: {
+        data: {
+          name: formRegister.value.name,
+          hotel_name: formRegister.value.hotel_name,
+        },
+      },
     })
 
     if (authError) throw authError
 
-    // 2. Insere os dados extras na tabela customizada 'users' do banco 
-    // Mapeando a estrutura SQL fornecida (name, hotel_name, password_hash)
-    if (authData.user) {
-      const { error: dbError } = await supabase
-        .from('users')
-        .insert([{
-          id: authData.user.id, // Vincula o UUID nativo do Auth com o do Public.users
-          email: formRegister.value.email,
-          name: formRegister.value.name,
-          hotel_name: formRegister.value.hotel_name,
-          password_hash: 'HASHED_BY_SUPABASE_AUTH', // Não devemos guardar senhas em texto puro na tabela publica, o Supabase já lida com isso.
-          subscription_status: 'trial'
-        }])
-
-      if (dbError) {
-        console.error("Erro ao inserir em public.users:", dbError)
-      }
-    }
-    
     // O usuário criou a conta (estará como 'trial' na tabela).
     // Agora vai direto pro Dashboard provar o valor (Freemium)
     success.value = 'Conta criada com sucesso! Redirecionando...'
