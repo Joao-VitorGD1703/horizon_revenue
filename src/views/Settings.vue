@@ -114,6 +114,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { supabase } from '@/lib/supabaseClient'
 import { hasActiveSubscription, formatSubscriptionEndDate } from '@/lib/subscriptionUtils'
+import { authPost, AuthRequiredError } from '@/lib/apiClient'
 
 const router = useRouter()
 
@@ -223,17 +224,8 @@ const cancelSubscription = async () => {
   errorMessage.value = '';
 
   try {
-    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-    if (sessionError || !session?.user?.id) throw new Error('Usuário não autenticado');
-
-    const backendUrl = import.meta.env.VITE_STRIPE_BACKEND_URL || 'http://localhost:3000';
-    const response = await fetch(`${backendUrl}/api/stripe/cancel-subscription`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ userId: session.user.id })
-    });
+    // O server identifica o usuário pelo token da sessão (sem userId no corpo).
+    const response = await authPost('/api/stripe/cancel-subscription');
 
     const data = await response.json();
 
@@ -252,6 +244,7 @@ const cancelSubscription = async () => {
       : 'Cancelamento agendado. Você manterá o acesso até o fim do período pago.';
     
   } catch (err) {
+    if (err instanceof AuthRequiredError) return; // já foi levado para /login
     errorMessage.value = err.message || 'Erro de rede ao tentar cancelar a assinatura.';
     console.error(err);
   } finally {

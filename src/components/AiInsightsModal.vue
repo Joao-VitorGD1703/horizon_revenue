@@ -117,7 +117,7 @@ import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
 import { Bot as BotIcon, X as XIcon, Sparkles as SparklesIcon, Send as SendIcon, Lock as LockIcon } from 'lucide-vue-next'
 
 import { marked } from 'marked'
-import { supabase } from '@/lib/supabaseClient'
+import { authPost, AuthRequiredError } from '@/lib/apiClient'
 
 const props = defineProps({
   datasetContext: {
@@ -197,12 +197,9 @@ Para liberar o **Horizon AI** e receber análises avançadas do seu RevPAR, voc�
       return
     }
 
-    const backendUrl = import.meta.env.VITE_STRIPE_BACKEND_URL || 'http://localhost:3000'
-
-    const geminiResponse = await fetch(`${backendUrl}/api/gemini/generate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ userMsg, datasetContext: props.datasetContext })
+    const geminiResponse = await authPost('/api/gemini/generate', {
+      userMsg,
+      datasetContext: props.datasetContext
     })
 
     if (!geminiResponse.ok) {
@@ -219,6 +216,10 @@ Para liberar o **Horizon AI** e receber análises avançadas do seu RevPAR, voc�
     })
 
   } catch (error) {
+    if (error instanceof AuthRequiredError) {
+      closeModal()
+      return
+    }
     console.error("Gemini AI Error:", error);
     messages.value.push({ role: 'ai', content: `Erro ao conectar à inteligência artificial: ${error.message || 'Verifique o console para mais detalhes.'}` })
   } finally {
@@ -229,22 +230,8 @@ Para liberar o **Horizon AI** e receber análises avançadas do seu RevPAR, voc�
 const handleUpgrade = async () => {
   isCheckoutLoading.value = true
   try {
-    const { data: { session }, error: sessionError } = await supabase.auth.getSession()
-    if (sessionError || !session?.user?.id) {
-       console.error("User is not authenticated", sessionError)
-       alert("Erro de autenticação. Por favor, faça login novamente.")
-       isCheckoutLoading.value = false
-       return
-    }
-
-    const backendUrl = import.meta.env.VITE_STRIPE_BACKEND_URL || 'http://localhost:3000'
-    const response = await fetch(`${backendUrl}/api/stripe/create-checkout-session`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ userId: session.user.id })
-    })
+    // O server identifica quem paga pelo token da sessão (sem userId no corpo).
+    const response = await authPost('/api/stripe/create-checkout-session')
 
     const data = await response.json()
 
@@ -256,6 +243,10 @@ const handleUpgrade = async () => {
       alert("Erro ao criar sessão de pagamento: " + (data.error || "Tente novamente."))
     }
   } catch (err) {
+    if (err instanceof AuthRequiredError) {
+      closeModal()
+      return
+    }
     console.error("Payment request error:", err)
     alert("Erro de rede ao tentar criar o pagamento.")
   } finally {
