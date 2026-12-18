@@ -35,7 +35,7 @@
           </div>
           
           <div>
-            <label class="field-label" for="hotelName">Nome do Hotel ou Propriedade</label>
+            <label class="field-label" for="hotelName">Nome do Hotel, Pousada ou Anúncio</label>
             <input 
               id="hotelName"
               v-model="form.hotel_name" 

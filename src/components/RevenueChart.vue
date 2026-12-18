@@ -62,7 +62,7 @@ const chartData = computed(() => {
 
   const datasets = [
     {
-      label: 'Meu Hotel',
+      label: 'Minha Hospedagem',
       data: props.dataset.map(row => row['meu hotel']),
       borderColor: '#C8A15A', // Gold (Meu hotel)
       backgroundColor: '#C8A15A',

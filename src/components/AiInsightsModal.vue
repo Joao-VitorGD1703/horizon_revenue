@@ -164,7 +164,7 @@ onBeforeUnmount(() => {
 })
 
 const messages = ref([
-  { role: 'ai', content: 'Olá! Faça o upload dos seus dados e me pergunte sobre as melhores estratégias de precificação.' }
+  { role: 'ai', content: 'Olá! Faça o upload dos seus dados e me pergunte sobre a melhor diária para o seu hotel, pousada ou Airbnb.' }
 ])
 
 const sendMessage = async () => {
@@ -182,12 +182,12 @@ const sendMessage = async () => {
           role: 'ai', 
           content: `### Acesso Restrito: Plano Pro Necessário
 ---
-Para liberar o **Horizon AI** e receber análises avançadas do seu RevPAR, você precisa de uma assinatura ativa.
+Para liberar o **Horizon AI** e receber análises avançadas das suas diárias, você precisa de uma assinatura ativa.
 
 **Faça o upgrade agora por R$ 49,90 para desbloquear:**
 * Insights ilimitados
 * Análise de competidores
-* Recomendações de disparo estratégico
+* Recomendações de diária para cada data
 
 <br>
 **Clique no botão de Upgrade abaixo para prosseguir.**` 

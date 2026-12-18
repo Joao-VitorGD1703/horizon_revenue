@@ -30,8 +30,8 @@
           <li class="flex items-start gap-3">
             <span class="w-6 h-6 rounded-md bg-gold-500/15 text-gold-500 grid place-items-center shrink-0 mt-0.5"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></span>
             <div>
-              <strong class="block text-white text-sm font-semibold">IA treinada para hotelaria</strong>
-              <span class="text-[#9FB0C8] text-[13px] leading-relaxed">Nosso assistente de IA entende RevPAR, sazonalidade e elasticidade de preço — e aplica esses conceitos diretamente na sua análise.</span>
+              <strong class="block text-white text-sm font-semibold">IA treinada para hospedagem</strong>
+              <span class="text-[#9FB0C8] text-[13px] leading-relaxed">Nosso assistente entende ocupação, sazonalidade, feriados e preço da concorrência — seja num hotel ou num anúncio de Airbnb — e aplica isso na sua análise.</span>
             </div>
           </li>
           <li class="flex items-start gap-3">
@@ -47,7 +47,7 @@
         <!-- Estatística de impacto -->
         <div class="border-t border-white/10 pt-6">
           <div class="text-[44px] leading-none font-semibold text-gold-500 tabular-nums">+15%</div>
-          <p class="mt-2 text-[13px] text-[#9FB0C8] max-w-[340px]">de aumento médio no RevPAR em hotéis que adotaram precificação dinâmica guiada por IA nos primeiros 30 dias de uso.</p>
+          <p class="mt-2 text-[13px] text-[#9FB0C8] max-w-[340px]">de aumento médio na receita por noite em hospedagens que adotaram precificação dinâmica guiada por IA nos primeiros 30 dias de uso.</p>
         </div>
       </div>
 
@@ -55,7 +55,7 @@
       <div class="bg-white p-6 sm:p-10 lg:p-14 flex flex-col justify-center">
         <div class="w-full max-w-md mx-auto">
           <h1 class="text-[30px] font-semibold tracking-[-0.015em] text-ink">{{ isLogin ? 'Bem-vindo de volta' : 'Crie sua conta' }}</h1>
-          <p class="text-ink-2 mt-1.5 mb-7">{{ isLogin ? 'Acesse o painel do seu hotel.' : 'Comece a comparar suas tarifas com o mercado.' }}</p>
+          <p class="text-ink-2 mt-1.5 mb-7">{{ isLogin ? 'Acesse o painel da sua hospedagem.' : 'Comece a comparar suas tarifas com o mercado.' }}</p>
 
           <!-- Tabs -->
           <div class="grid grid-cols-2 bg-sand p-1 rounded-btn mb-6" role="tablist" aria-label="Tipo de acesso">
@@ -122,7 +122,7 @@
               <input id="reg-name" v-model="formRegister.name" type="text" autocomplete="name" class="input" required>
             </div>
             <div>
-              <label for="reg-hotel" class="field-label">Nome do Hotel/Propriedade</label>
+              <label for="reg-hotel" class="field-label">Nome do Hotel, Pousada ou Anúncio</label>
               <input id="reg-hotel" v-model="formRegister.hotel_name" type="text" autocomplete="organization" class="input">
             </div>
             <div>

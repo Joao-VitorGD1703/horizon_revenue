@@ -16,12 +16,12 @@
         </svg>
 
         <div class="relative">
-          <p class="eyebrow text-gold-500">Revenue Management para hotéis independentes</p>
+          <p class="eyebrow text-gold-500">Precificação inteligente para hotéis, pousadas e Airbnb</p>
           <h1 class="mt-4 mb-5 max-w-[780px] text-[36px] md:text-[50px] lg:text-[56px] leading-[1.1] font-semibold tracking-[-0.02em]">
-            Acelere o Crescimento do seu Hotel <span class="text-gold-500">com IA</span>
+            Cobre a Diária Certa na sua Hospedagem <span class="text-gold-500">com IA</span>
           </h1>
           <p class="text-[#C9D2E0] text-[17px] leading-relaxed max-w-2xl">
-            O Horizon Revenue utiliza inteligência artificial avançada para analisar o mercado em tempo real, garantindo que você nunca deixe dinheiro na mesa nem perca ocupação para a concorrência.
+            Seja um hotel, uma pousada ou um imóvel no Airbnb, o Horizon Revenue usa inteligência artificial para comparar suas diárias com as da concorrência — para você não deixar dinheiro na mesa nem perder reservas para o anúncio vizinho.
           </p>
           <div class="flex flex-col sm:flex-row gap-3 mt-8">
             <router-link to="/login?tab=register" class="btn-gold">
@@ -35,9 +35,9 @@
           <!-- Faixa de prova -->
           <dl class="mt-14 pt-7 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-3xl">
             <div>
-              <dt class="sr-only">RevPAR</dt>
+              <dt class="sr-only">Receita</dt>
               <dd class="text-[32px] leading-none font-semibold tabular-nums">+15%</dd>
-              <dd class="mt-1.5 text-[13px] text-[#9FB0C8]">RevPAR potencial</dd>
+              <dd class="mt-1.5 text-[13px] text-[#9FB0C8]">receita potencial por noite</dd>
             </div>
             <div>
               <dt class="sr-only">Tempo de análise</dt>
@@ -60,7 +60,7 @@
         <div class="max-w-2xl mb-12">
           <p class="eyebrow">Como funciona</p>
           <h2 class="mt-3 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">Como o Horizon Transforma sua Operação</h2>
-          <p class="mt-3 text-[15px] text-ink-2 leading-relaxed">Simplificamos a complexidade do Revenue Management em 3 passos práticos.</p>
+          <p class="mt-3 text-[15px] text-ink-2 leading-relaxed">Precificar como as grandes redes, mesmo com um único imóvel — em 3 passos práticos.</p>
         </div>
 
         <ol class="grid md:grid-cols-3 gap-4">
@@ -71,7 +71,7 @@
             </div>
             <h3 class="text-xl font-semibold mb-2">Centralize seus Dados</h3>
             <p class="text-ink-2 text-[15px] leading-relaxed">
-              Importe suas planilhas de preços atuais e as tarifas mapeadas dos seus concorrentes diretos com um simples arrastar e soltar.
+              Importe uma planilha com as suas diárias e as dos concorrentes diretos — hotéis da região ou anúncios parecidos no Airbnb e Booking.
             </p>
           </li>
 
@@ -82,7 +82,7 @@
             </div>
             <h3 class="text-xl font-semibold mb-2">Visualize o Cenário</h3>
             <p class="text-ink-2 text-[15px] leading-relaxed">
-              Descubra imediatamente os dias onde o seu hotel está precificado muito acima (perdendo ocupação) ou muito abaixo (perdendo receita) do mercado.
+              Descubra na hora os dias em que sua hospedagem está cara demais (perdendo reservas) ou barata demais (perdendo receita) em relação ao mercado.
             </p>
           </li>
 
@@ -93,7 +93,7 @@
             </div>
             <h3 class="text-xl font-semibold mb-2">Decida com IA</h3>
             <p class="text-ink-2 text-[15px] leading-relaxed">
-              Receba recomendações exatas de ajustes de tarifa do nosso assistente de IA, treinado especificamente para maximizar seu RevPAR.
+              Receba recomendações de ajuste de diária do nosso assistente de IA, focado em equilibrar ocupação e preço para maximizar o seu faturamento.
             </p>
           </li>
         </ol>
@@ -107,14 +107,14 @@
           <p class="eyebrow">Gráfico de posicionamento</p>
           <h2 class="mt-3 mb-5 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">O que você fará após criar a conta?</h2>
           <p class="text-[15px] text-ink-2 mb-6 leading-relaxed">
-            Assim que acessar a plataforma, você poderá utilizar imediatamente a <strong class="font-semibold text-ink">Geração de Gráfico de Posicionamento</strong> para analisar seu hotel.
+            Assim que acessar a plataforma, você poderá utilizar imediatamente a <strong class="font-semibold text-ink">Geração de Gráfico de Posicionamento</strong> para analisar seu hotel, pousada ou imóvel de temporada.
           </p>
           <ul class="space-y-4">
             <li class="flex items-start gap-3">
               <TrendingUpIcon class="w-5 h-5 text-gold-700 mt-0.5 shrink-0" aria-hidden="true" />
               <div>
                 <strong class="block font-semibold">Visão Visual do Mercado</strong>
-                <span class="text-ink-2 text-sm block">Descubra de forma clara e intuitiva como suas tarifas se comparam visualmente às dos seus concorrentes.</span>
+                <span class="text-ink-2 text-sm block">Veja de forma clara como suas diárias se comparam às dos hotéis e anúncios concorrentes.</span>
               </div>
             </li>
             <li class="flex items-start gap-3">
@@ -130,9 +130,9 @@
         <!-- Mockup do gráfico -->
         <div class="card p-6" aria-hidden="true">
           <div class="flex items-center justify-between mb-4 gap-4">
-            <span class="text-base font-semibold">Meu hotel vs. mercado</span>
+            <span class="text-base font-semibold">Minha hospedagem vs. mercado</span>
             <span class="flex gap-3 text-xs text-ink-2">
-              <span class="flex items-center gap-1.5"><i class="inline-block w-3.5 h-1 rounded bg-gold-500"></i>Meu hotel</span>
+              <span class="flex items-center gap-1.5"><i class="inline-block w-3.5 h-1 rounded bg-gold-500"></i>Minha hospedagem</span>
               <span class="flex items-center gap-1.5"><i class="inline-block w-3.5 h-0.5 rounded bg-[#7C8DA6]"></i>Mercado</span>
             </span>
           </div>
@@ -155,7 +155,7 @@
           <span class="pill-ai-dark">✦ Agente Horizon Revenue</span>
           <p class="mt-4 text-xl font-semibold leading-snug">Suba a diária do dia 15</p>
           <p class="mt-2 text-sm text-[#C9D2E0] leading-relaxed">
-            “Sugiro aumentar a tarifa do dia 15 em 12% devido à alta demanda do mercado local e ao seu histórico.”
+            “Sugiro aumentar a diária do dia 15 em 12%: é feriado prolongado e os concorrentes da região já estão cobrando mais.”
           </p>
           <div class="mt-5 p-3.5 rounded-xl bg-white/5 border border-white/10 flex items-baseline justify-between">
             <span class="text-xs text-[#9FB0C8]">Dia 15 · ajuste sugerido</span>
@@ -174,14 +174,14 @@
               <SparklesIcon class="w-5 h-5 text-gold-700 mt-0.5 shrink-0" aria-hidden="true" />
               <div>
                 <strong class="block font-semibold">Sugestões Diretas de Tarifa</strong>
-                <span class="text-ink-2 text-sm block">Receba recomendações exatas de qual deveria ser o seu preço para maximizar o lucro todos os dias.</span>
+                <span class="text-ink-2 text-sm block">Saiba qual deveria ser a diária de cada data — no seu hotel ou no seu anúncio — para faturar mais.</span>
               </div>
             </li>
             <li class="flex items-start gap-3">
               <CheckCircleIcon class="w-5 h-5 text-gold-700 mt-0.5 shrink-0" aria-hidden="true" />
               <div>
                 <strong class="block font-semibold">Decisões Rápidas e Seguras</strong>
-                <span class="text-ink-2 text-sm block">Chegue ao melhor posicionamento de mercado de forma automática, economizando horas cruciais de análise tarifária.</span>
+                <span class="text-ink-2 text-sm block">Chegue ao melhor posicionamento de mercado de forma automática, sem perder horas pesquisando preços em sites de reserva.</span>
               </div>
             </li>
           </ul>
@@ -196,17 +196,17 @@
           <p class="eyebrow">Resultados</p>
           <h2 class="mt-3 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">O Retorno do seu Investimento (ROI)</h2>
           <p class="mt-3 text-[15px] text-ink-2 leading-relaxed">
-            Hotéis que adotaram a precificação dinâmica guiada por IA registraram resultados expressivos já nos primeiros 30 dias de uso.
+            Hotéis, pousadas e anfitriões que adotam precificação dinâmica guiada por dados costumam ver resultados já nos primeiros 30 dias.
           </p>
         </div>
 
         <div class="grid lg:grid-cols-[1.4fr_1fr] gap-12 items-center">
           <dl class="grid sm:grid-cols-3 gap-4">
             <div class="card p-6">
-              <dt class="sr-only">RevPAR</dt>
+              <dt class="sr-only">Receita</dt>
               <dd class="text-[36px] leading-none font-semibold tabular-nums text-navy-900">+15%</dd>
-              <dd class="mt-3 font-semibold text-sm">Aumento de até 15% no RevPAR</dd>
-              <dd class="mt-1 text-sm text-ink-2">Ajustando as diárias precisamente antes do pico de demanda.</dd>
+              <dd class="mt-3 font-semibold text-sm">Até 15% mais receita por noite</dd>
+              <dd class="mt-1 text-sm text-ink-2">Ajustando as diárias antes de feriados, eventos e alta temporada.</dd>
             </div>
             <div class="card p-6">
               <dt class="sr-only">Tempo de análise</dt>
@@ -218,7 +218,7 @@
               <dt class="sr-only">Ocupação</dt>
               <dd class="text-[36px] leading-none font-semibold text-navy-900"><CheckCircleIcon class="w-9 h-9 text-gold-700" aria-hidden="true" /></dd>
               <dd class="mt-3 font-semibold text-sm">Recuperação de Ocupação</dd>
-              <dd class="mt-1 text-sm text-ink-2">Identificação imediata de tarifas fora da realidade do mercado nos períodos de baixa.</dd>
+              <dd class="mt-1 text-sm text-ink-2">Identifique diárias fora da realidade do mercado e preencha as noites vazias da baixa temporada.</dd>
             </div>
           </dl>
 

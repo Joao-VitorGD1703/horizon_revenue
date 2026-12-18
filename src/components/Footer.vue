@@ -11,7 +11,7 @@
           </svg>
           <span class="text-[19px] font-semibold text-white tracking-[-0.01em]">Horizon <span class="font-medium text-gold-500">Revenue</span></span>
         </div>
-        <p class="mt-3 text-sm leading-relaxed max-w-[300px]">Revenue Management com IA para hotéis independentes e pousadas.</p>
+        <p class="mt-3 text-sm leading-relaxed max-w-[300px]">Precificação com IA para hotéis, pousadas e anfitriões de Airbnb.</p>
       </div>
 
       <!-- Produto -->
@@ -44,7 +44,7 @@
       <!-- Linha inferior -->
       <div class="sm:col-span-2 lg:col-span-4 border-t border-white/10 pt-5 flex flex-col sm:flex-row gap-2 justify-between text-xs">
         <p>© {{ new Date().getFullYear() }} Horizon Revenue. Todos os direitos reservados.</p>
-        <p>Feito para a hotelaria brasileira</p>
+        <p>Feito para a hospedagem brasileira</p>
       </div>
     </div>
   </footer>

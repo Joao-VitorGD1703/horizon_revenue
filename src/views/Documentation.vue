@@ -27,7 +27,7 @@
         <p class="eyebrow mb-2">Documentação</p>
         <h1 class="text-[28px] md:text-[32px] font-semibold tracking-[-0.015em] mb-4 text-ink">Documentação do Horizon Revenue</h1>
         <p class="text-ink-2 mb-10 leading-relaxed text-[17px]">
-          Aprenda como importar, formatar e interpretar seus dados de precificação para extrair o máximo de valor da análise de IA do Horizon Revenue.
+          Aprenda como importar, formatar e interpretar seus dados de precificação — de um hotel, pousada ou imóvel no Airbnb — para extrair o máximo da análise de IA do Horizon Revenue.
         </p>
 
         <!-- Seção 1: Formatação -->
@@ -54,14 +54,14 @@
                   <td class="py-3">Data da tarifa no formato ISO. Ex: <code class="bg-sand px-1 rounded text-xs text-ink">2026-03-15</code></td>
                 </tr>
                 <tr class="border-b border-line">
-                  <td class="py-3 pr-6 font-semibold text-ink whitespace-nowrap">Meu Hotel</td>
+                  <td class="py-3 pr-6 font-semibold text-ink whitespace-nowrap">Minha Hospedagem</td>
                   <td class="py-3 pr-6"><code class="bg-sand px-2 py-0.5 rounded text-xs text-ink">número</code></td>
-                  <td class="py-3">Sua tarifa praticada naquela data. Use ponto como separador decimal.</td>
+                  <td class="py-3">Sua diária naquela data (do hotel ou do anúncio). Use ponto como separador decimal.</td>
                 </tr>
                 <tr>
                   <td class="py-3 pr-6 font-semibold text-ink-2 whitespace-nowrap">Concorrente X</td>
                   <td class="py-3 pr-6"><code class="bg-sand px-2 py-0.5 rounded text-xs text-ink">número</code></td>
-                  <td class="py-3">Tarifa do concorrente naquela data. Você pode ter quantas colunas de concorrentes quiser.</td>
+                  <td class="py-3">Diária do concorrente naquela data — um hotel da região ou um anúncio parecido no Airbnb/Booking. Você pode ter quantas colunas de concorrentes quiser.</td>
                 </tr>
               </tbody>
             </table>
@@ -69,7 +69,7 @@
 
           <h3 id="exemplo" class="text-lg font-semibold text-ink mb-3 scroll-mt-24">Exemplo de arquivo</h3>
           <div class="bg-navy-900 rounded-card p-5 mb-4">
-            <pre class="text-[#C9D2E0] text-sm overflow-x-auto font-sans tabular-nums leading-relaxed">Datas,Meu Hotel,Hotel Vizinho,Pousada Central
+            <pre class="text-[#C9D2E0] text-sm overflow-x-auto font-sans tabular-nums leading-relaxed">Datas,Minha Hospedagem,Hotel Vizinho,Airbnb Centro 2Q
 2026-03-01,150,145,160
 2026-03-02,155,145,150
 2026-03-03,180,170,175
@@ -120,7 +120,7 @@
               </div>
               <div>
                 <strong class="block font-semibold text-ink">Colete dados dos concorrentes diariamente</strong>
-                <span class="text-ink-2 text-sm">O Horizon Revenue é mais eficaz quando os dados são coletados com a mesma frequência. Idealmente, registre as tarifas toda manhã antes das 10h, quando os hotéis costumam atualizar os preços para o dia.</span>
+                <span class="text-ink-2 text-sm">O Horizon Revenue é mais eficaz quando os dados são coletados com a mesma frequência. Idealmente, registre as diárias sempre no mesmo horário — hotéis e anfitriões costumam atualizar preços com frequência, principalmente perto de feriados e eventos.</span>
               </div>
             </li>
             <li class="flex items-start">
@@ -128,8 +128,8 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
               </div>
               <div>
-                <strong class="block font-semibold text-ink">Compare apartamentos equivalentes</strong>
-                <span class="text-ink-2 text-sm">Sempre compare o mesmo tipo de quarto entre os concorrentes. Uma suíte master do seu hotel vs. um quarto standard do concorrente não é uma comparação justa e distorce a análise de IA.</span>
+                <strong class="block font-semibold text-ink">Compare acomodações equivalentes</strong>
+                <span class="text-ink-2 text-sm">Compare sempre acomodações parecidas: no hotel, o mesmo tipo de quarto; no Airbnb, imóveis com número de quartos, capacidade de hóspedes e localização semelhantes. Comparar uma suíte master com um quarto standard — ou um studio com uma casa de 3 quartos — distorce a análise da IA.</span>
               </div>
             </li>
             <li class="flex items-start">
@@ -138,7 +138,7 @@
               </div>
               <div>
                 <strong class="block font-semibold text-ink">Mantenha consistência nos nomes dos concorrentes</strong>
-                <span class="text-ink-2 text-sm">Use sempre o mesmo nome para cada concorrente nas diferentes planilhas (ex: "Hotel Alpha" sempre, nunca "Hotel Alpha" em um mês e "H. Alpha" em outro). Isso garante que o histórico seja lido corretamente.</span>
+                <span class="text-ink-2 text-sm">Use sempre o mesmo nome para cada concorrente nas diferentes planilhas (ex: "Hotel Alpha" ou "Airbnb Centro 2Q" sempre, nunca "Hotel Alpha" em um mês e "H. Alpha" em outro). Isso garante que o histórico seja lido corretamente.</span>
               </div>
             </li>
             <li class="flex items-start">
@@ -184,18 +184,18 @@
                 <span class="text-ink-3 text-xs group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
               </summary>
               <p class="mt-3 text-ink-2 text-sm leading-relaxed">
-                Na tabela de dados brutos do Dashboard, a coluna "Meu Hotel" é colorida de acordo com sua posição em relação à média dos concorrentes:
+                Na tabela de dados do Painel, a coluna "Minha Hospedagem" é colorida de acordo com sua posição em relação à média dos concorrentes:
               </p>
               <ul class="mt-2 space-y-1.5 text-sm text-ink-2">
-                <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-high-bg text-status-high">Terracota</span> — Sua tarifa está mais de 20% acima da média. Risco de perder ocupação.</li>
-                <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-low-bg text-status-low">Âmbar</span> — Sua tarifa está mais de 15% abaixo da média. Você pode estar deixando receita na mesa.</li>
-                <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-fair-bg text-status-fair">Verde</span> — Sua tarifa está competitiva, dentro da faixa saudável de mercado.</li>
+                <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-high-bg text-status-high">Terracota</span> — Sua diária está mais de 20% acima da média. Risco de perder reservas.</li>
+                <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-low-bg text-status-low">Âmbar</span> — Sua diária está mais de 15% abaixo da média. Você pode estar deixando receita na mesa.</li>
+                <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-fair-bg text-status-fair">Verde</span> — Sua diária está competitiva, dentro da faixa saudável de mercado.</li>
               </ul>
             </details>
 
             <details class="card p-5 group">
               <summary class="font-semibold text-ink cursor-pointer select-none flex justify-between items-center gap-4 rounded">
-                Meus dados de tarifa ficam salvos no sistema?
+                Meus dados de diárias ficam salvos no sistema?
                 <span class="text-ink-3 text-xs group-open:rotate-180 transition-transform" aria-hidden="true">▼</span>
               </summary>
               <p class="mt-3 text-ink-2 text-sm leading-relaxed">
@@ -210,26 +210,26 @@
         <section id="estrategia" class="mb-10 scroll-mt-24">
           <h2 class="text-2xl font-semibold tracking-[-0.01em] mb-4 text-ink border-b border-line pb-3">Conceitos de estratégia de preços</h2>
           <p class="text-ink-2 mb-6 leading-relaxed">
-            Para interpretar melhor as recomendações da IA, é importante entender os conceitos fundamentais de Revenue Management hoteleiro.
+            Para interpretar melhor as recomendações da IA, é importante entender alguns conceitos de Revenue Management — válidos tanto para hotéis quanto para imóveis de temporada.
           </p>
 
           <div class="space-y-4">
             <div class="card p-5">
-              <h4 class="font-semibold text-ink mb-2">RevPAR — Receita por Apartamento Disponível</h4>
+              <h4 class="font-semibold text-ink mb-2">RevPAR — Receita por Noite Disponível</h4>
               <p class="text-ink-2 text-sm leading-relaxed">
-                O RevPAR (Revenue Per Available Room) é a principal métrica de eficiência financeira de um hotel. Calculado como <strong>Diária Média × Taxa de Ocupação</strong>, ele captura a performance combinada de ocupação e preço. O objetivo do Horizon Revenue é maximizar o RevPAR, não apenas a ocupação ou o preço isoladamente.
+                O RevPAR (Revenue Per Available Room) é a principal métrica de eficiência de uma hospedagem. Calculado como <strong>Diária Média × Taxa de Ocupação</strong>, ele mostra quanto cada noite disponível — de um quarto de hotel ou de um imóvel no Airbnb — gera de receita. O objetivo do Horizon Revenue é maximizar esse número, não apenas a ocupação ou o preço isoladamente.
               </p>
             </div>
             <div class="card p-5">
               <h4 class="font-semibold text-ink mb-2">Precificação Dinâmica</h4>
               <p class="text-ink-2 text-sm leading-relaxed">
-                Ao contrário de uma tarifa fixa, a precificação dinâmica ajusta os preços com base em variáveis como demanda do mercado, disponibilidade dos concorrentes, sazonalidade e antecedência da reserva. Hotéis que adotam precificação dinâmica apresentam, em média, aumento de 10–20% no RevPAR comparado a tarifas estáticas.
+                Ao contrário de uma tarifa fixa, a precificação dinâmica ajusta os preços com base em variáveis como demanda do mercado, disponibilidade dos concorrentes, sazonalidade e antecedência da reserva. É o que plataformas como Airbnb e Booking incentivam e o que grandes redes hoteleiras praticam: hospedagens com precificação dinâmica costumam faturar mais do que as que mantêm o mesmo preço o ano todo.
               </p>
             </div>
             <div class="card p-5">
               <h4 class="font-semibold text-ink mb-2">Janela de Reserva (Booking Window)</h4>
               <p class="text-ink-2 text-sm leading-relaxed">
-                É o período entre a data da reserva e a data do check-in. Reservas feitas com muita antecedência geralmente aceitam tarifas mais altas. Reservas de última hora competem com a disponibilidade sobrante e costumam demandar descontos. A IA do Horizon considera esse padrão ao recomendar ajustes de preço futuros.
+                É o período entre a data da reserva e a data do check-in. Reservas feitas com muita antecedência geralmente aceitam tarifas mais altas. Noites vazias de última hora costumam exigir descontos — no Airbnb, um calendário vazio perto da data também pode reduzir sua visibilidade. A IA do Horizon considera esse padrão ao recomendar ajustes de preço futuros.
               </p>
             </div>
           </div>

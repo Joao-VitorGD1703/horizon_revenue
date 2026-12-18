@@ -44,7 +44,7 @@
           <div class="card p-5">
             <p class="text-xs uppercase tracking-[0.1em] text-ink-3 font-semibold">Sua diária média</p>
             <p class="mt-2 text-[24px] md:text-[28px] leading-tight font-medium tabular-nums text-ink">{{ formatBRL(myAverage) }}</p>
-            <p class="mt-1.5 text-xs font-semibold text-ink-3">Meu hotel</p>
+            <p class="mt-1.5 text-xs font-semibold text-ink-3">Minha hospedagem</p>
           </div>
           <div class="card p-5">
             <p class="text-xs uppercase tracking-[0.1em] text-ink-3 font-semibold">Média do mercado</p>
@@ -70,7 +70,7 @@
         <!-- Main Chart Area -->
         <div class="card p-5 md:p-6 w-full flex flex-col mb-4">
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
-            <h2 class="text-xl font-semibold text-ink">Meu hotel vs. mercado</h2>
+            <h2 class="text-xl font-semibold text-ink">Minha hospedagem vs. mercado</h2>
 
             <!-- Month View Pagination Controls -->
             <div class="flex items-center gap-2">
@@ -109,7 +109,7 @@
             <ul class="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-2" aria-label="Legenda de status">
               <li class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-sm bg-status-high" aria-hidden="true"></span>
-                +20% acima da média · risco de ocupação
+                +20% acima da média · risco de perder reservas
               </li>
               <li class="flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-sm bg-status-fair" aria-hidden="true"></span>
@@ -126,7 +126,7 @@
               <thead>
                 <tr class="bg-sand border-y border-line">
                   <th scope="col" class="th px-5 md:px-6 py-3 whitespace-nowrap">Data</th>
-                  <th scope="col" class="th px-5 md:px-6 py-3 text-right whitespace-nowrap">Meu Hotel</th>
+                  <th scope="col" class="th px-5 md:px-6 py-3 text-right whitespace-nowrap">Minha Hospedagem</th>
                   <th v-for="comp in competitors" :key="comp" scope="col" class="th px-5 md:px-6 py-3 text-right whitespace-nowrap">{{ comp }}</th>
                 </tr>
               </thead>
@@ -256,7 +256,7 @@ const statusTextClass = {
 }
 
 const statusLabel = {
-  high: 'Acima da média do mercado (+20%) · risco de ocupação',
+  high: 'Acima da média do mercado (+20%) · risco de perder reservas',
   fair: 'Em linha com o mercado',
   low: 'Abaixo da média do mercado (−15%) · receita na mesa'
 }

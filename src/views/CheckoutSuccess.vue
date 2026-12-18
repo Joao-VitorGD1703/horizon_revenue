@@ -78,7 +78,7 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <h3 class="text-lg font-semibold text-ink mb-2">IA de Revenue Management</h3>
-            <p class="text-ink-2 text-sm leading-relaxed">Seu assistente de IA analisa seus dados e gera recomendações precisas de ajuste de tarifa para maximizar seu RevPAR.</p>
+            <p class="text-ink-2 text-sm leading-relaxed">Seu assistente de IA analisa seus dados e gera recomendações precisas de ajuste de tarifa para você faturar mais com cada noite disponível.</p>
           </div>
 
           <div class="card p-6">
@@ -102,7 +102,7 @@
             <span class="bg-navy-900 text-gold-500 text-sm font-semibold w-7 h-7 grid place-items-center rounded-full shrink-0 mt-0.5 tabular-nums">1</span>
             <div>
               <strong class="block font-semibold text-ink">Prepare sua planilha CSV</strong>
-              <span class="text-ink-2 text-sm">Organize seus dados com as colunas: <code class="bg-sand px-1 rounded text-xs">Datas</code>, <code class="bg-sand px-1 rounded text-xs">Meu Hotel</code> e uma coluna para cada concorrente. Consulte a <router-link to="/docs" class="text-navy-700 font-medium underline underline-offset-2 hover:text-navy-900">documentação de formatação</router-link> para o formato exato.</span>
+              <span class="text-ink-2 text-sm">Organize seus dados com as colunas: <code class="bg-sand px-1 rounded text-xs">Datas</code>, <code class="bg-sand px-1 rounded text-xs">Minha Hospedagem</code> e uma coluna para cada concorrente. Consulte a <router-link to="/docs" class="text-navy-700 font-medium underline underline-offset-2 hover:text-navy-900">documentação de formatação</router-link> para o formato exato.</span>
             </div>
           </li>
           <li class="flex items-start gap-4">
