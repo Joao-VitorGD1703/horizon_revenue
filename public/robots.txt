@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /success
+
+Sitemap: https://www.horizonrevenuelmtd.com/sitemap.xml
