@@ -11,6 +11,7 @@
         <a href="#exemplo" class="block text-ink-2 hover:text-navy-700 transition-colors py-1 pl-3 rounded">Exemplo de arquivo</a>
         <a href="#porque-csv" class="block text-ink font-medium hover:text-navy-700 transition-colors py-1 mt-2 rounded">Por que usar CSV?</a>
         <a href="#boas-praticas" class="block text-ink font-medium hover:text-navy-700 transition-colors py-1 rounded">Boas práticas</a>
+        <a href="#precos-ajustados" class="block text-ink font-medium hover:text-navy-700 transition-colors py-1 rounded">Baixar preços ajustados</a>
         <a href="#faq" class="block text-ink font-medium hover:text-navy-700 transition-colors py-1 rounded">Perguntas frequentes</a>
         <a href="#estrategia" class="block text-ink font-medium hover:text-navy-700 transition-colors py-1 rounded">Estratégia de preços</a>
         <router-link to="/dashboard" class="block text-ink-2 hover:text-ink transition-colors mt-8 py-1 rounded">
@@ -151,6 +152,40 @@
               </div>
             </li>
           </ul>
+        </section>
+
+        <!-- Seção: Baixar preços ajustados -->
+        <section id="precos-ajustados" class="mb-14 scroll-mt-24">
+          <h2 class="text-2xl font-semibold tracking-[-0.01em] mb-4 text-ink border-b border-line pb-3">Baixar preços ajustados</h2>
+          <p class="text-ink-2 mb-4 leading-relaxed">
+            Depois de importar sua planilha, você pode baixar um arquivo CSV com uma sugestão de diária para cada data. O arquivo abre no Excel, Google Sheets ou LibreOffice e serve de base para você revisar e atualizar os preços no seu sistema ou anúncio.
+          </p>
+
+          <h3 id="onde-baixar" class="text-lg font-semibold text-ink mb-3 scroll-mt-24">Onde encontrar o botão</h3>
+          <ul class="space-y-2 text-ink-2 text-sm mb-6 list-disc pl-5">
+            <li><strong class="text-ink">No Painel:</strong> clique em <strong class="text-ink">Baixar preços ajustados</strong>, no topo da tela, ao lado do botão de importar.</li>
+            <li><strong class="text-ink">No chat da IA:</strong> abra o Horizon AI (botão redondo no canto da tela) e use <strong class="text-ink">Baixar preços ajustados (CSV)</strong>, logo acima da caixa de mensagem. O arquivo é o mesmo do Painel.</li>
+          </ul>
+
+          <h3 id="como-calculamos" class="text-lg font-semibold text-ink mb-3 scroll-mt-24">Como o preço ajustado é calculado</h3>
+          <p class="text-ink-2 text-sm leading-relaxed mb-3">
+            Para cada data, comparamos a sua diária com a média dos concorrentes daquele dia, usando a mesma faixa das cores do Painel:
+          </p>
+          <ul class="space-y-1.5 text-sm text-ink-2 mb-4">
+            <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-high-bg text-status-high">Mais de 20% acima</span> — sugerimos reduzir até o teto da faixa (média + 20%).</li>
+            <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-low-bg text-status-low">Mais de 15% abaixo</span> — sugerimos aumentar até o piso da faixa (média − 15%).</li>
+            <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-fair-bg text-status-fair">Dentro da faixa</span> — mantemos a sua diária.</li>
+          </ul>
+          <p class="text-ink-2 text-sm leading-relaxed mb-6">
+            O arquivo traz as colunas <code class="bg-sand px-1 rounded text-xs">Data</code>, <code class="bg-sand px-1 rounded text-xs">Minha diária atual</code>, <code class="bg-sand px-1 rounded text-xs">Média dos concorrentes</code>, <code class="bg-sand px-1 rounded text-xs">Preço ajustado sugerido</code>, <code class="bg-sand px-1 rounded text-xs">Variação sugerida (%)</code>, <code class="bg-sand px-1 rounded text-xs">Situação</code> e uma coluna por concorrente. Datas sem concorrentes ou sem a sua diária aparecem como "Sem dados suficientes".
+          </p>
+
+          <div class="bg-gold-100/60 border border-gold-500/40 rounded-card p-5">
+            <h4 class="font-semibold text-ink mb-2">Os preços mudam o tempo todo</h4>
+            <p class="text-ink-2 text-sm leading-relaxed">
+              Demanda, feriados, eventos e a própria concorrência mudam o mercado a cada dia, então uma sugestão que faz sentido hoje pode não fazer amanhã. Os preços ajustados e as respostas da IA são um ponto de partida e podem conter imprecisões. Revise sempre os valores, considere o que você conhece do seu negócio (custos, estadia mínima, reformas, eventos locais) e importe dados novos com frequência para manter as sugestões atualizadas. Por isso esse aviso fica sempre visível no Painel e no chat da IA.
+            </p>
+          </div>
         </section>
 
         <!-- Seção 4: FAQ -->

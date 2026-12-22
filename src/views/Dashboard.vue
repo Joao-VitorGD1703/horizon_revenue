@@ -17,9 +17,21 @@
           <router-link to="/docs" class="btn-ghost">
             Formatação do CSV <span aria-hidden="true">&rarr;</span>
           </router-link>
+          <button
+            v-if="revenueData.length > 0"
+            type="button"
+            class="btn-gold"
+            @click="handleDownload"
+          >
+            <DownloadIcon class="w-4 h-4" aria-hidden="true" />
+            <span>Baixar preços ajustados</span>
+          </button>
           <UploadDropzone v-if="revenueData.length > 0" @data-parsed="handleDataParsed" />
         </div>
       </div>
+
+      <!-- Aviso fixo sobre variação de preços e sugestões da IA -->
+      <PriceDisclaimer class="mb-6" />
 
       <!-- Estado vazio -->
       <div
@@ -163,9 +175,11 @@ import { ref, onMounted, computed } from 'vue'
 import RevenueChart from '@/components/RevenueChart.vue'
 import UploadDropzone from '@/components/UploadDropzone.vue'
 import AiInsightsModal from '@/components/AiInsightsModal.vue'
-import { FileSpreadsheet as FileSpreadsheetIcon } from 'lucide-vue-next'
+import PriceDisclaimer from '@/components/PriceDisclaimer.vue'
+import { FileSpreadsheet as FileSpreadsheetIcon, Download as DownloadIcon } from 'lucide-vue-next'
 import { supabase } from '@/lib/supabaseClient'
 import { hasActiveSubscription } from '@/lib/subscriptionUtils'
+import { competitorKeys, adjustRow, downloadAdjustedPrices } from '@/lib/adjustedPrices'
 
 const revenueData = ref([])
 const isTrialUser = ref(true)
@@ -218,30 +232,13 @@ const formatDate = (val) => {
   return str;
 };
 
-const competitors = computed(() => {
-  if (revenueData.value.length === 0) return []
-  return Object.keys(revenueData.value[0]).filter(k => k !== 'datas' && k !== 'meu hotel')
-})
+const competitors = computed(() => competitorKeys(revenueData.value))
 
-// Classifica o preço do meu hotel vs. média dos concorrentes (limites inalterados: +20% / -15%)
-const getPriceStatus = (row) => {
-  const myPrice = Number(row['meu hotel'])
-  if (isNaN(myPrice)) return null
+// Classifica o preço do meu hotel vs. média dos concorrentes (limites inalterados: +20% / -15%).
+// Mesma regra do arquivo de preços ajustados (src/lib/adjustedPrices.js).
+const getPriceStatus = (row) => adjustRow(row, competitors.value).status
 
-  const compPrices = competitors.value.map(c => Number(row[c])).filter(p => !isNaN(p))
-  if (compPrices.length === 0) return null
-
-  const avgPrice = compPrices.reduce((a, b) => a + b, 0) / compPrices.length
-  const percentDiff = (myPrice - avgPrice) / avgPrice
-
-  if (percentDiff > 0.20) {
-    return 'high'
-  } else if (percentDiff < -0.15) {
-    return 'low'
-  } else {
-    return 'fair'
-  }
-}
+const handleDownload = () => downloadAdjustedPrices(revenueData.value)
 
 const statusChipClass = {
   high: 'bg-status-high-bg text-status-high',

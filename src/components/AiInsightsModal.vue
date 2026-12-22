@@ -70,6 +70,25 @@
           </div>
         </div>
 
+        <!-- Aviso fixo + download dos preços ajustados (sempre visível, fora da rolagem) -->
+        <div class="px-5 sm:px-7 py-3 border-t border-line bg-ivory space-y-2.5">
+          <PriceDisclaimer compact />
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs text-ink-3">
+              {{ hasData ? 'Preços na faixa saudável do mercado (−15% a +20% da média).' : 'Importe um CSV no painel para baixar os preços ajustados.' }}
+            </span>
+            <button
+              type="button"
+              class="btn-ghost px-3 py-1.5 text-sm"
+              :disabled="!hasData"
+              @click="downloadAdjustedPrices(props.datasetContext)"
+            >
+              <DownloadIcon class="w-4 h-4" aria-hidden="true" />
+              <span>Baixar preços ajustados (CSV)</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Input Area -->
         <div class="bg-sand px-5 sm:px-7 py-4 border-t border-line">
           <form v-if="!isTrialUser" @submit.prevent="sendMessage" class="flex gap-2">
@@ -113,8 +132,10 @@
 </template>
 
 <script setup>
-import { ref, watch, nextTick, onBeforeUnmount } from 'vue'
-import { Bot as BotIcon, X as XIcon, Sparkles as SparklesIcon, Send as SendIcon, Lock as LockIcon } from 'lucide-vue-next'
+import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
+import { Bot as BotIcon, X as XIcon, Sparkles as SparklesIcon, Send as SendIcon, Lock as LockIcon, Download as DownloadIcon } from 'lucide-vue-next'
+import PriceDisclaimer from '@/components/PriceDisclaimer.vue'
+import { downloadAdjustedPrices } from '@/lib/adjustedPrices'
 
 import { marked } from 'marked'
 import { authPost, AuthRequiredError } from '@/lib/apiClient'
@@ -129,6 +150,8 @@ const props = defineProps({
     default: true
   }
 })
+
+const hasData = computed(() => props.datasetContext.length > 0)
 
 const isOpen = ref(false)
 const isLoading = ref(false)
