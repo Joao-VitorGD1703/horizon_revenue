@@ -54,6 +54,41 @@
       </div>
     </section>
 
+    <!-- Vídeo de demonstração -->
+    <section id="veja-como-funciona" class="px-4 sm:px-5 md:px-8 pb-16 md:pb-24 scroll-mt-24" aria-labelledby="veja-como-funciona-titulo">
+      <div class="max-w-content mx-auto">
+        <div class="max-w-2xl mb-8 md:mb-10">
+          <p class="eyebrow">Veja como funciona</p>
+          <h2 id="veja-como-funciona-titulo" class="mt-3 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">O Horizon em ação, em 40 segundos</h2>
+          <p class="mt-3 text-[15px] text-ink-2 leading-relaxed">
+            Indicadores do mercado, gráfico de posicionamento, tabela por data, uma pergunta para a Horizon AI e o download dos preços ajustados.
+          </p>
+        </div>
+
+        <div class="relative rounded-hero p-1.5 sm:p-2 bg-gradient-to-b from-navy-950 to-navy-900 shadow-card">
+          <div class="absolute inset-0 rounded-hero pointer-events-none" style="background: radial-gradient(900px 300px at 85% -20%, rgba(200,161,90,.28), transparent 60%)" aria-hidden="true"></div>
+          <video
+            ref="demoVideo"
+            class="relative block w-full h-auto rounded-[18px] sm:rounded-2xl bg-navy-950"
+            src="/videos/horizon-demo.mp4"
+            poster="/videos/horizon-demo-poster.jpg"
+            width="1920"
+            height="1106"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            preload="metadata"
+            aria-label="Demonstração do Horizon Revenue: painel, gráfico, tabela, pergunta à IA e download dos preços ajustados"
+          >
+            Seu navegador não reproduz vídeos. <a href="/videos/horizon-demo.mp4" class="underline">Baixe a demonstração</a>.
+          </video>
+        </div>
+        <p class="mt-3 text-xs text-ink-3">Demonstração sem áudio.</p>
+      </div>
+    </section>
+
     <!-- Como Ajudamos (Value Proposition) -->
     <section id="como-funciona" class="py-16 md:py-24 px-5 md:px-8 bg-white border-y border-line">
       <div class="max-w-content mx-auto">
@@ -242,5 +277,12 @@
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import { UploadCloud as UploadCloudIcon, LineChart as LineChartIcon, Sparkles as SparklesIcon, CheckCircle as CheckCircleIcon, TrendingUp as TrendingUpIcon, CreditCard as CreditCardIcon } from 'lucide-vue-next'
+
+// Quem pediu menos movimento no sistema não recebe o vídeo tocando sozinho (os controles continuam).
+const demoVideo = ref(null)
+onMounted(() => {
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) demoVideo.value?.pause()
+})
 </script>
