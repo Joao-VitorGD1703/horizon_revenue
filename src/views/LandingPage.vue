@@ -55,9 +55,9 @@
     </section>
 
     <!-- Vídeo de demonstração -->
-    <section id="veja-como-funciona" class="px-4 sm:px-5 md:px-8 pb-16 md:pb-24 scroll-mt-24" aria-labelledby="veja-como-funciona-titulo">
+    <section id="veja-como-funciona" class="px-5 md:px-8 pt-2 md:pt-4 pb-16 md:pb-24 scroll-mt-24" aria-labelledby="veja-como-funciona-titulo">
       <div class="max-w-content mx-auto">
-        <div class="max-w-2xl mb-8 md:mb-10">
+        <div class="max-w-2xl mx-auto text-center mb-10 md:mb-12">
           <p class="eyebrow">Veja como funciona</p>
           <h2 id="veja-como-funciona-titulo" class="mt-3 text-[28px] md:text-[32px] font-semibold tracking-[-0.015em]">O Horizon em ação, em 40 segundos</h2>
           <p class="mt-3 text-[15px] text-ink-2 leading-relaxed">
@@ -65,27 +65,33 @@
           </p>
         </div>
 
-        <div class="relative rounded-hero p-1.5 sm:p-2 bg-gradient-to-b from-navy-950 to-navy-900 shadow-card">
-          <div class="absolute inset-0 rounded-hero pointer-events-none" style="background: radial-gradient(900px 300px at 85% -20%, rgba(200,161,90,.28), transparent 60%)" aria-hidden="true"></div>
-          <video
-            ref="demoVideo"
-            class="relative block w-full h-auto rounded-[18px] sm:rounded-2xl bg-navy-950"
-            src="/videos/horizon-demo.mp4"
-            poster="/videos/horizon-demo-poster.jpg"
-            width="1920"
-            height="1106"
-            autoplay
-            muted
-            loop
-            playsinline
-            controls
-            preload="metadata"
-            aria-label="Demonstração do Horizon Revenue: painel, gráfico, tabela, pergunta à IA e download dos preços ajustados"
-          >
-            Seu navegador não reproduz vídeos. <a href="/videos/horizon-demo.mp4" class="underline">Baixe a demonstração</a>.
-          </video>
-        </div>
-        <p class="mt-3 text-xs text-ink-3">Demonstração sem áudio.</p>
+        <!--
+          Largura fluida, sem saltos: min(100%, 960px, 512px + 20vw).
+          Celular = largura total; 1024px ≈ 70%; 1280px = 60%; 1440px ≈ 56%; 1920px ≈ 47% (20–27% de margem de cada lado).
+        -->
+        <figure class="relative mx-auto" style="width: min(100%, 960px, calc(512px + 20vw))">
+          <div class="absolute -inset-6 md:-inset-10 -z-0 rounded-[40px] pointer-events-none opacity-60 blur-2xl" style="background: radial-gradient(60% 60% at 50% 40%, rgba(200,161,90,.16), transparent 70%)" aria-hidden="true"></div>
+          <div class="relative rounded-[18px] p-1 sm:p-1.5 bg-white border border-line shadow-[0_24px_60px_-28px_rgba(11,31,58,.35),0_2px_6px_rgba(11,31,58,.06)]">
+            <video
+              ref="demoVideo"
+              class="block w-full h-auto aspect-[1920/1106] rounded-[14px] bg-navy-950"
+              src="/videos/horizon-demo.mp4"
+              poster="/videos/horizon-demo-poster.jpg"
+              width="1920"
+              height="1106"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              aria-label="Demonstração do Horizon Revenue: painel, gráfico, tabela, pergunta à IA e download dos preços ajustados"
+            >
+              Seu navegador não reproduz vídeos. <a href="/videos/horizon-demo.mp4" class="underline">Baixe a demonstração</a>.
+            </video>
+          </div>
+          <figcaption class="relative mt-3 text-center text-xs text-ink-3">Demonstração sem áudio.</figcaption>
+        </figure>
       </div>
     </section>
 
