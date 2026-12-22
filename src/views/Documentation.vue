@@ -169,15 +169,16 @@
 
           <h3 id="como-calculamos" class="text-lg font-semibold text-ink mb-3 scroll-mt-24">Como o preço ajustado é calculado</h3>
           <p class="text-ink-2 text-sm leading-relaxed mb-3">
-            Para cada data, comparamos a sua diária com a média dos concorrentes daquele dia, usando a mesma faixa das cores do Painel:
+            O Horizon lê todos os valores da sua planilha e, para cada data, calcula a média das diárias dos concorrentes daquele dia (células vazias ou zeradas ficam de fora). O preço ajustado é essa média aproximada para o múltiplo de R$ 5 mais próximo. Exemplo: concorrentes a R$ 230 e R$ 244 dão média de R$ 237, e a sugestão fica em <strong class="text-ink">R$ 235</strong>.
           </p>
-          <ul class="space-y-1.5 text-sm text-ink-2 mb-4">
-            <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-high-bg text-status-high">Mais de 20% acima</span> — sugerimos reduzir até o teto da faixa (média + 20%).</li>
-            <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-low-bg text-status-low">Mais de 15% abaixo</span> — sugerimos aumentar até o piso da faixa (média − 15%).</li>
-            <li><span class="inline-block rounded-md px-2 py-0.5 font-semibold bg-status-fair-bg text-status-fair">Dentro da faixa</span> — mantemos a sua diária.</li>
+          <ul class="space-y-1.5 text-sm text-ink-2 mb-4 list-disc pl-5">
+            <li><strong class="text-ink">Sua diária acima da média:</strong> a sugestão é reduzir até a média aproximada.</li>
+            <li><strong class="text-ink">Sua diária abaixo da média:</strong> a sugestão é aumentar até a média aproximada.</li>
+            <li><strong class="text-ink">Já na média:</strong> o valor fica igual.</li>
+            <li><strong class="text-ink">Dia sem concorrentes:</strong> mantemos a sua diária, porque não há base para comparar.</li>
           </ul>
           <p class="text-ink-2 text-sm leading-relaxed mb-6">
-            O arquivo traz as colunas <code class="bg-sand px-1 rounded text-xs">Data</code>, <code class="bg-sand px-1 rounded text-xs">Minha diária atual</code>, <code class="bg-sand px-1 rounded text-xs">Média dos concorrentes</code>, <code class="bg-sand px-1 rounded text-xs">Preço ajustado sugerido</code>, <code class="bg-sand px-1 rounded text-xs">Variação sugerida (%)</code>, <code class="bg-sand px-1 rounded text-xs">Situação</code> e uma coluna por concorrente. Datas sem concorrentes ou sem a sua diária aparecem como "Sem dados suficientes".
+            O arquivo traz as colunas <code class="bg-sand px-1 rounded text-xs">Data</code>, <code class="bg-sand px-1 rounded text-xs">Minha diária atual</code>, <code class="bg-sand px-1 rounded text-xs">Média dos concorrentes</code>, <code class="bg-sand px-1 rounded text-xs">Preço ajustado sugerido</code>, <code class="bg-sand px-1 rounded text-xs">Variação sugerida (%)</code>, <code class="bg-sand px-1 rounded text-xs">Situação</code> e uma coluna por concorrente. As cores do Painel continuam usando a faixa de −15% a +20% da média para destacar os dias mais distantes do mercado.
           </p>
 
           <div class="bg-gold-100/60 border border-gold-500/40 rounded-card p-5">

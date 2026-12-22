@@ -75,7 +75,7 @@
           <PriceDisclaimer compact />
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs text-ink-3">
-              {{ hasData ? 'Preços na faixa saudável do mercado (−15% a +20% da média).' : 'Importe um CSV no painel para baixar os preços ajustados.' }}
+              {{ hasData ? 'Cada data com a média aproximada dos concorrentes do dia.' : 'Importe um CSV no painel para baixar os preços ajustados.' }}
             </span>
             <button
               type="button"

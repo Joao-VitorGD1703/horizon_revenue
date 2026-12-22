@@ -1,6 +1,6 @@
 import Papa from 'papaparse'
 
-// Faixa saudável em relação à média dos concorrentes (a mesma das cores do painel).
+// Faixa saudável em relação à média dos concorrentes (usada nas cores do painel).
 export const PRICE_BAND = { high: 0.20, low: -0.15 }
 
 // Aviso fixo mostrado no painel e no chat da IA.
@@ -33,31 +33,46 @@ export const priceStatus = (myPrice, marketAverage) => {
   return 'fair'
 }
 
+// Média dos concorrentes do dia (ignora células vazias e valores zerados/negativos).
 export const marketAverageOf = (row, competitors) => {
-  const prices = competitors.map((c) => toNumber(row[c])).filter((p) => p !== null)
+  const prices = competitors.map((c) => toNumber(row[c])).filter((p) => p !== null && p > 0)
   if (prices.length === 0) return null
   return prices.reduce((a, b) => a + b, 0) / prices.length
 }
 
-// Preço ajustado: traz a diária para dentro da faixa saudável do mercado.
-// Acima de +20% desce para o teto da faixa; abaixo de −15% sobe para o piso; dentro da faixa, mantém.
+// Preços ajustados terminam em múltiplos de R$ 5 (ex.: média 237,33 → 235).
+export const PRICE_STEP = 5
+
+// Média aproximada: arredonda a média para o múltiplo de R$ 5 mais próximo (mínimo R$ 5).
+export const approximateAverage = (marketAverage, step = PRICE_STEP) => {
+  if (!marketAverage) return null
+  return Math.max(step, Math.round(marketAverage / step) * step)
+}
+
+// Preço ajustado: em toda data com concorrentes, sugere a média aproximada do mercado naquele dia.
+// Sem concorrentes no dia, mantém a sua diária (não há base para sugerir outra).
 export const adjustRow = (row, competitors) => {
   const current = toNumber(row[MY_KEY])
   const marketAverage = marketAverageOf(row, competitors)
   const status = priceStatus(current, marketAverage)
-
-  let adjusted = current
-  if (status === 'high') adjusted = Math.floor(marketAverage * (1 + PRICE_BAND.high))
-  if (status === 'low') adjusted = Math.ceil(marketAverage * (1 + PRICE_BAND.low))
+  const adjusted = marketAverage ? approximateAverage(marketAverage) : current
 
   const changePct = current && adjusted !== null ? ((adjusted - current) / current) * 100 : null
-  return { date: row[DATE_KEY], current, marketAverage, adjusted, changePct, status }
+  let action = null
+  if (marketAverage) {
+    if (current === null) action = 'missing'
+    else if (adjusted < current) action = 'down'
+    else if (adjusted > current) action = 'up'
+    else action = 'keep'
+  }
+  return { date: row[DATE_KEY], current, marketAverage, adjusted, changePct, status, action }
 }
 
-const STATUS_TEXT = {
-  high: 'Acima do mercado: reduzir',
-  low: 'Abaixo do mercado: aumentar',
-  fair: 'Em linha com o mercado: manter',
+const ACTION_TEXT = {
+  down: 'Acima da média: reduzir',
+  up: 'Abaixo da média: aumentar',
+  keep: 'Já está na média: manter',
+  missing: 'Sem a sua diária: usar a média',
 }
 
 const round = (n, digits) => (n === null ? '' : Number(n.toFixed(digits)))
@@ -81,7 +96,7 @@ export const buildAdjustedPricesCsv = (rows) => {
       round(r.marketAverage, 2),
       r.adjusted ?? '',
       round(r.changePct, 1),
-      STATUS_TEXT[r.status] || 'Sem dados suficientes',
+      ACTION_TEXT[r.action] || 'Sem concorrentes: mantida',
       ...competitors.map((c) => toNumber(row[c]) ?? ''),
     ]
   })

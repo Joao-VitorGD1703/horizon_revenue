@@ -235,7 +235,7 @@ const formatDate = (val) => {
 const competitors = computed(() => competitorKeys(revenueData.value))
 
 // Classifica o preço do meu hotel vs. média dos concorrentes (limites inalterados: +20% / -15%).
-// Mesma regra do arquivo de preços ajustados (src/lib/adjustedPrices.js).
+// Só as cores usam a faixa; o arquivo de preços ajustados sugere a média aproximada (src/lib/adjustedPrices.js).
 const getPriceStatus = (row) => adjustRow(row, competitors.value).status
 
 const handleDownload = () => downloadAdjustedPrices(revenueData.value)
